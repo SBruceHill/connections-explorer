@@ -1,0 +1,212 @@
+<mxfile host="app.diagrams.net" modified="2026-02-18T00:00:00.000Z" agent="Claude" version="24.0.0" type="device">
+  <diagram id="agentic-wiki-ref-arch" name="Reference Architecture">
+    <mxGraphModel dx="1600" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ============================================ -->
+        <!-- TITLE -->
+        <!-- ============================================ -->
+        <mxCell id="title" value="&lt;b style='font-size:18px'&gt;Reference Architecture: Agentic Wikipedia Workflow&lt;/b&gt;&lt;br&gt;&lt;i&gt;LangChain + LangGraph on Databricks&lt;/i&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="440" y="20" width="420" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- LEGEND -->
+        <!-- ============================================ -->
+        <mxCell id="legend_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="80" width="200" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_title" value="&lt;b&gt;Legend&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1245" y="85" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_blue" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1195" y="115" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_blue_label" value="Retrieval Steps" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1225" y="115" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_orange" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1195" y="145" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_orange_label" value="Reasoning Steps" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1225" y="145" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_green" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1195" y="175" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_green_label" value="Generation Steps" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1225" y="175" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_cyl" value="" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=5;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1195" y="200" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_cyl_label" value="Data Store" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1225" y="200" width="80" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- EXECUTION ENVIRONMENT ANNOTATION -->
+        <!-- ============================================ -->
+        <mxCell id="env_box" value="&lt;b&gt;Execution Environment&lt;/b&gt;&lt;br&gt;Databricks Free Edition&lt;br&gt;Serverless Cluster&lt;br&gt;LangChain + LangGraph Orchestration&lt;br&gt;Notebook-based Execution" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;dashed=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="270" width="230" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- NODE: START (Orange - Reasoning) -->
+        <!-- ============================================ -->
+        <mxCell id="node_start" value="&lt;b style='font-size:14px'&gt;Start&lt;/b&gt;&lt;br&gt;&lt;i&gt;Initialize &amp;amp; Interpret Intent&lt;/i&gt;&lt;hr style='margin:4px 0'&gt;&lt;div style='text-align:left;font-size:11px;padding:4px'&gt;• Receive user query&lt;br&gt;• Normalize text (trim, lowercase, punctuation)&lt;br&gt;• Classify intent (lookup, multi-hop,&lt;br&gt;&amp;nbsp;&amp;nbsp;summarization, analysis)&lt;br&gt;• Route to Search node&lt;/div&gt;&lt;hr style='margin:4px 0'&gt;&lt;div style='text-align:left;font-size:10px;color:#666;padding:2px 4px'&gt;&lt;b&gt;In:&lt;/b&gt; User query&lt;br&gt;&lt;b&gt;Out:&lt;/b&gt; Normalized query + intent&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;spacingTop=5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="280" height="230" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- NODE: SEARCH (Blue - Retrieval) -->
+        <!-- ============================================ -->
+        <mxCell id="node_search" value="&lt;b style='font-size:14px'&gt;Search&lt;/b&gt;&lt;br&gt;&lt;i&gt;Retrieve Candidate Documents&lt;/i&gt;&lt;hr style='margin:4px 0'&gt;&lt;div style='text-align:left;font-size:11px;padding:4px'&gt;• Build retrieval query (keyword,&lt;br&gt;&amp;nbsp;&amp;nbsp;semantic, or hybrid)&lt;br&gt;• Query FAISS vector store&lt;br&gt;• Retrieve top-k chunks&lt;br&gt;• Expand search if results are weak&lt;br&gt;&amp;nbsp;&amp;nbsp;(optional iterative retrieval)&lt;br&gt;• Return candidates + metadata&lt;/div&gt;&lt;hr style='margin:4px 0'&gt;&lt;div style='text-align:left;font-size:10px;color:#666;padding:2px 4px'&gt;&lt;b&gt;In:&lt;/b&gt; Normalized query&lt;br&gt;&lt;b&gt;Out:&lt;/b&gt; Candidate docs, similarity scores&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;spacingTop=5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="410" width="280" height="260" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- NODE: SCORE (Blue - Retrieval) -->
+        <!-- ============================================ -->
+        <mxCell id="node_score" value="&lt;b style='font-size:14px'&gt;Score&lt;/b&gt;&lt;br&gt;&lt;i&gt;Evaluate &amp;amp; Rank Documents&lt;/i&gt;&lt;hr style='margin:4px 0'&gt;&lt;div style='text-align:left;font-size:11px;padding:4px'&gt;• Compute similarity scores&lt;br&gt;&amp;nbsp;&amp;nbsp;(cosine or dot-product)&lt;br&gt;• Re-rank via LLM-based scoring&lt;br&gt;&amp;nbsp;&amp;nbsp;(optional)&lt;br&gt;• Filter low-quality / irrelevant chunks&lt;br&gt;• Normalize scores&lt;br&gt;• Produce ranked evidence list&lt;/div&gt;&lt;hr style='margin:4px 0'&gt;&lt;div style='text-align:left;font-size:10px;color:#666;padding:2px 4px'&gt;&lt;b&gt;In:&lt;/b&gt; Candidate documents&lt;br&gt;&lt;b&gt;Out:&lt;/b&gt; Ranked, filtered evidence set&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;spacingTop=5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="500" y="410" width="280" height="260" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- NODE: SELECT (Orange - Reasoning) -->
+        <!-- ============================================ -->
+        <mxCell id="node_select" value="&lt;b style='font-size:14px'&gt;Select&lt;/b&gt;&lt;br&gt;&lt;i&gt;Evidence Selection &amp;amp; Confidence Check&lt;/i&gt;&lt;hr style='margin:4px 0'&gt;&lt;div style='text-align:left;font-size:11px;padding:4px'&gt;• Select top-n evidence chunks&lt;br&gt;• Evaluate confidence threshold&lt;br&gt;• If confidence &amp;lt; threshold → loop&lt;br&gt;&amp;nbsp;&amp;nbsp;back to Search&lt;br&gt;• Determine if additional tools needed&lt;br&gt;• Build structured &quot;context package&quot;&lt;br&gt;&amp;nbsp;&amp;nbsp;for generation&lt;/div&gt;&lt;hr style='margin:4px 0'&gt;&lt;div style='text-align:left;font-size:10px;color:#666;padding:2px 4px'&gt;&lt;b&gt;In:&lt;/b&gt; Ranked evidence&lt;br&gt;&lt;b&gt;Out:&lt;/b&gt; Final evidence package&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;spacingTop=5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="500" y="100" width="280" height="260" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- NODE: NARRATE (Green - Generation) -->
+        <!-- ============================================ -->
+        <mxCell id="node_narrate" value="&lt;b style='font-size:14px'&gt;Narrate&lt;/b&gt;&lt;br&gt;&lt;i&gt;Generate Final Output&lt;/i&gt;&lt;hr style='margin:4px 0'&gt;&lt;div style='text-align:left;font-size:11px;padding:4px'&gt;• Summarize &amp;amp; synthesize across&lt;br&gt;&amp;nbsp;&amp;nbsp;evidence&lt;br&gt;• Apply use-case formatting (study&lt;br&gt;&amp;nbsp;&amp;nbsp;guide, explanation, report, etc.)&lt;br&gt;• Ensure factual grounding&lt;br&gt;• Self-critique / hallucination check&lt;br&gt;&amp;nbsp;&amp;nbsp;(optional)&lt;br&gt;• Produce final answer&lt;/div&gt;&lt;hr style='margin:4px 0'&gt;&lt;div style='text-align:left;font-size:10px;color:#666;padding:2px 4px'&gt;&lt;b&gt;In:&lt;/b&gt; Evidence package&lt;br&gt;&lt;b&gt;Out:&lt;/b&gt; Final generated response&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;spacingTop=5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="880" y="100" width="280" height="270" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- NODE: END (Green - Generation) -->
+        <!-- ============================================ -->
+        <mxCell id="node_end" value="&lt;b style='font-size:14px'&gt;End&lt;/b&gt;&lt;br&gt;&lt;i&gt;Finalize Workflow&lt;/i&gt;&lt;hr style='margin:4px 0'&gt;&lt;div style='text-align:left;font-size:11px;padding:4px'&gt;• Return final answer&lt;br&gt;• Log reasoning steps (if allowed)&lt;br&gt;• Log retrieval statistics&lt;br&gt;• End execution&lt;/div&gt;&lt;hr style='margin:4px 0'&gt;&lt;div style='text-align:left;font-size:10px;color:#666;padding:2px 4px'&gt;&lt;b&gt;In:&lt;/b&gt; Final generated response&lt;br&gt;&lt;b&gt;Out:&lt;/b&gt; Delivered answer&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;spacingTop=5;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="880" y="440" width="280" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- DATA STORE: Wikipedia Loader (Cylinder) -->
+        <!-- ============================================ -->
+        <mxCell id="ds_wiki" value="&lt;b&gt;Wikipedia Loader&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:10px'&gt;Loads pages via LangChain&lt;br&gt;Converts to Document objects&lt;br&gt;Provides title, summary, URL&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="760" width="220" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- DATA STORE: FAISS Vector Store (Cylinder) -->
+        <!-- ============================================ -->
+        <mxCell id="ds_faiss" value="&lt;b&gt;FAISS Vector Store&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:10px'&gt;Stores embeddings&lt;br&gt;Supports similarity search&lt;br&gt;Used by Search node&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="380" y="760" width="220" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- MAIN FLOW EDGES (Solid Arrows) -->
+        <!-- ============================================ -->
+
+        <!-- Start → Search -->
+        <mxCell id="edge_start_search" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="node_start" target="node_search" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_start_search_label" value="" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="edge_start_search">
+          <mxGeometry x="-0.2" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Search → Score -->
+        <mxCell id="edge_search_score" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="node_search" target="node_score" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Score → Select -->
+        <mxCell id="edge_score_select" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" source="node_score" target="node_select" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Select → Narrate -->
+        <mxCell id="edge_select_narrate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="node_select" target="node_narrate" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Narrate → End -->
+        <mxCell id="edge_narrate_end" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="node_narrate" target="node_end" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- OPTIONAL LOOP EDGES (Dashed Arrows) -->
+        <!-- ============================================ -->
+
+        <!-- Select → Search (confidence low loop) -->
+        <mxCell id="edge_select_search_loop" value="&lt;i style='font-size:10px;color:#d6b656'&gt;Confidence &amp;lt; threshold&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#d6b656;dashed=1;dashPattern=8 4;exitX=0;exitY=0.85;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;" edge="1" source="node_select" target="node_search" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="321" />
+              <mxPoint x="430" y="462" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Search → Select (early termination) -->
+        <mxCell id="edge_search_select_early" value="&lt;i style='font-size:10px;color:#6c8ebf'&gt;Early termination&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#6c8ebf;dashed=1;dashPattern=8 4;exitX=1;exitY=0.15;exitDx=0;exitDy=0;entryX=0;entryY=0.85;entryDx=0;entryDy=0;" edge="1" source="node_search" target="node_select" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="449" />
+              <mxPoint x="440" y="321" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- DATA STORE CONNECTIONS -->
+        <!-- ============================================ -->
+
+        <!-- Wikipedia Loader → FAISS -->
+        <mxCell id="edge_wiki_faiss" value="&lt;i style='font-size:10px'&gt;Embeds &amp;amp; stores&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#9673a6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitDy=7.5;entryDy=7.5;" edge="1" source="ds_wiki" target="ds_faiss" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- FAISS → Search -->
+        <mxCell id="edge_faiss_search" value="&lt;i style='font-size:10px'&gt;Retrieval&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#9673a6;exitX=0.5;exitY=0;exitDx=0;exitDy=-7.5;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" source="ds_faiss" target="node_search" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="490" y="730" />
+              <mxPoint x="220" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- USER QUERY INPUT ARROW -->
+        <!-- ============================================ -->
+        <mxCell id="user_input" value="&lt;b&gt;User Query&lt;/b&gt;" style="shape=mxgraph.flowchart.terminator;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#999999;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="140" y="30" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_user_start" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#333333;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="user_input" target="node_start" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- DELIVERED ANSWER OUTPUT -->
+        <!-- ============================================ -->
+        <mxCell id="output_answer" value="&lt;b&gt;Delivered Answer&lt;/b&gt;" style="shape=mxgraph.flowchart.terminator;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#999999;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="960" y="700" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_end_output" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#333333;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" source="node_end" target="output_answer" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
